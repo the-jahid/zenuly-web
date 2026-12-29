@@ -1,69 +1,216 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import { ArrowDown, CodeXml, Lightbulb, PenTool, UsersRound } from "lucide-react";
+import { Mark } from "./brand";
+import { JsonLd } from "./json-ld";
+import { siteUrl } from "./seo";
+import { Site } from "./site";
+import { toolPages } from "./tools/catalog";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: { siteName: "Zenuly", type: "website", url: "/", images: "/og/home" },
+};
+
+const portraits = [
+  "1527980965255-d3b416303d12",
+  "1508214751196-bcfd4ca60f91",
+  "1531384441138-2736e62e0919",
+  "1531123897727-8f129e1688ce",
+  "1522075469751-3a6694fb2f61",
+  "1507003211169-0a1dd7228f2d",
+  "1520813792240-56fc4a3765a7",
+  "1534528741775-53994a69daeb",
+];
+
+function Portrait({ index }: { index: number }) {
+  return (
+    <Image
+      src={`/photos/${portraits[index]}.jpg`}
+      alt=""
+      width={360}
+      height={420}
+      unoptimized
+      loading={index < 2 ? "eager" : "lazy"}
+    />
+  );
+}
+
+function Network() {
+  return (
+    <div className="network" aria-hidden="true">
+      <svg className="wires" viewBox="0 0 1300 320" preserveAspectRatio="none">
+        <path d="M65 160H1235M225 45H337L423 160M268 255H390L472 160M834 160L912 64H1032M877 160L962 274H1078" />
+        {[
+          [337, 45],
+          [390, 255],
+          [912, 64],
+          [962, 274],
+        ].map(([x, y]) => (
+          <circle key={x} cx={x} cy={y} r="5.5" />
+        ))}
+      </svg>
+      <div className="tile face first">
+        <Portrait index={0} />
+      </div>
+      <div className="tile bulb">
+        <Lightbulb />
+      </div>
+      <div className="tile pen">
+        <PenTool />
+      </div>
+      <div className="tile main-tile">
+        <Mark />
+      </div>
+      <div className="tile code">
+        <CodeXml />
+      </div>
+      <div className="tile face second">
+        <Portrait index={1} />
+      </div>
+      <div className="tile eyes">
+        <svg viewBox="0 0 64 50">
+          {[17, 47].map((x) => (
+            <g key={x}>
+              <ellipse
+                cx={x}
+                cy="25"
+                rx="12"
+                ry="20.5"
+                fill="#fff"
+                stroke="currentColor"
+                strokeWidth="3.5"
+              />
+              <g className="pupil">
+                <ellipse cx={x - 5} cy="26" rx="6" ry="8" fill="currentColor" />
+                <circle cx={x - 4} cy="23.5" r="2" fill="white" />
+              </g>
+            </g>
+          ))}
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="hero" id="home">
+      <Network />
+      <h1>
+        Free online tools{" "}
+        <br />
+        &amp; tech guides
+      </h1>
+      <p>
+        Format JSON, resize images, and convert colors in your browser.
+        <br className="desktop-break" /> Made for developers, designers, and creators.
+      </p>
+      <a className="cta coral" href="#tools">
+        Explore free tools <ArrowDown size={19} />
+      </a>
+    </section>
+  );
+}
+
+const questions = [
+  [
+    "Are the tools on Zenuly free?",
+    `Yes. All ${toolPages.length} tools are free, and none of them ask you to create an account.`,
+  ],
+  [
+    "Are my files uploaded anywhere?",
+    "No. The tools run in your browser, so the text you paste and the photos you choose are processed on your own device.",
+  ],
+  [
+    "Do I need to install anything?",
+    "No. Open the tool you need in an up-to-date browser on a computer, tablet, or phone.",
+  ],
+  [
+    "What image sizes can the resizer handle?",
+    "It reads JPEG, PNG, and WebP files. The resized copy can be up to 8,192 pixels on each side and 24 megapixels in total, and it keeps the original proportions.",
+  ],
+  [
+    "How is reading time calculated?",
+    "The word counter assumes 200 words per minute and rounds up. A 1,000-word post shows “5 min read”.",
+  ],
+  [
+    "Where are my saved tools and articles kept?",
+    "In your browser’s storage on the device you are using. They won’t appear on your other devices, and clearing your site data removes them.",
+  ],
+];
+
+function Faq() {
+  return (
+    <section id="faq" className="wrap faq reveal">
+      <h2>Common questions</h2>
+      <div className="questions">
+        {questions.map(([question, answer]) => (
+          <div key={question}>
+            <h3>{question}</h3>
+            <p>{answer}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section id="about" className="about">
+      <div className="portraits" aria-hidden="true">
+        {portraits.map((src, index) => (
+          <div key={src}>
+            <Portrait index={index} />
+          </div>
+        ))}
+      </div>
+      <div className="about-copy reveal">
+        <span className="symbol">
+          <UsersRound />
+        </span>
+        <h2>About Zenuly</h2>
+        <p>
+          Zenuly is a collection of free browser tools and short, practical guides for developers,
+          designers, and creators. Check a draft, pick a palette, or resize a photo. Your files stay on your
+          device.
+        </p>
+        <a href="#blog" className="cta purple">
+          Read the blog
+        </a>
+      </div>
+    </section>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": `${siteUrl}/#website`,
+              name: "Zenuly",
+              url: `${siteUrl}/`,
+              inLanguage: "en",
+              publisher: { "@id": `${siteUrl}/#organization` },
+            },
+            {
+              "@type": "Organization",
+              "@id": `${siteUrl}/#organization`,
+              name: "Zenuly",
+              url: `${siteUrl}/`,
+              logo: `${siteUrl}/icon.svg`,
+              description: "Free browser tools and short, practical guides for developers, designers, and creators.",
+            },
+          ],
+        }}
+      />
+      <Site hero={<Hero />} faq={<Faq />} about={<About />} />
+    </>
   );
 }
